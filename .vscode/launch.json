@@ -1,0 +1,69 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Puzzle",
+      "program": "${file}",
+      "runtimeArgs": [
+        "--experimental-specifier-resolution=node",
+        "--enable-source-maps=node",
+      ],
+      "args": [
+        "${input:selectInputFileRemember}"
+      ]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Puzzle (term)",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "runtimeArgs": [
+        "--experimental-specifier-resolution=node",
+      ],
+      "args": [
+        "${input:selectInputFileRemember}"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "blah",
+      "type": "command",
+      "command": "extension.commandvariable.file.fileDirBasename1Up",
+    },
+    {
+      "id": "selectInputFileRemember",
+      "type": "command",
+      "command": "extension.commandvariable.pickStringRemember",
+      "args": {
+        "description": "Select Input File",
+        "options": [
+          {"label": "${remember:inputfile}", "value": "${remember:inputfile}"},
+          {"label": "Pick file", "value": "${pickFile:filename}"},
+        ],
+        "rememberTransformed": true,
+        "key": "inputfile",
+        "pickFile": {
+          "filename": {
+            "description": "Select Input File",
+            "include": "*.txt",
+            "exclude": "desc.txt",
+            // for nested folders, use 
+            // "fromFolder": { "fixed": "${workspaceFolder}/data/${command:extension.commandvariable.file.fileDirBasename1Up}/${command:extension.commandvariable.file.fileDirBasename}" },
+            "fromFolder": { "fixed": "${workspaceFolder}/data/${command:extension.commandvariable.file.fileDirBasename}" },
+            "rememberTransformed": true,
+            "keyRemember": "filename",
+            "transform": {
+              "text": "${file}",
+              "find": ".*[\\\\/]",
+              "replace": ""
+            }
+          }
+        }
+      }
+    },
+  ]
+}
